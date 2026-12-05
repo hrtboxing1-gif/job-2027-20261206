@@ -25,6 +25,8 @@ def refuse(why):
 def gate_ok(line):
     if not line.strip():
         refuse("the line is empty")
+    if line != line.strip():
+        refuse("the line must not carry leading or trailing blank space")
     if "\n" in line or "\r" in line:
         refuse("the line must stay on one line")
     if len(line) > CHAR_LIMIT:
